@@ -1,0 +1,93 @@
+/* Cinema look: red velvet curtain, popcorn-bucket stripes and cream ADMIT ONE tickets. Loaded after style.css. */
+@font-face { font-family: "Limelight"; src: url(fonts/limelight.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Oswald"; font-weight: 500; src: url(fonts/oswald-500.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Oswald"; font-weight: 600; src: url(fonts/oswald-600.woff2) format("woff2"); font-display: swap; }
+:root {
+  --bg: #120a0c; --bg2: #1c1013; --card: #23141a; --card2: #2d1a21; --line: #43252f;
+  --ink: #fff4e2; --muted: #c9b1a8; --accent: #ffc94a; --teal: #ffd98a; --indigo: #e1262d; --bad: #ff6f6f;
+  --red: #e1262d; --red-dk: #8e0f1b; --cream: #fff4dc; --ticket-ink: #2a1418;
+}
+body { background: radial-gradient(70% 500px at 50% 0, rgba(225, 38, 45, .12), transparent 70%), var(--bg); background-attachment: fixed; }
+h2, h3, .tabs button, .steps li, .winner .wl, .mine summary, .primary.big { font-family: Oswald, system-ui, sans-serif; }
+h2 { font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: 1.2rem; }
+.block-head h2::after, #n4 h2::after { content: ""; display: block; width: 46px; height: 5px; margin-top: 5px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 7px, var(--cream) 7px 14px); }
+h3 { font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+a { color: var(--accent); }
+
+/* the curtain */
+.top.curtain { max-width: none; padding: 34px 16px 30px; justify-content: center; position: relative; text-align: center;
+  background:
+    linear-gradient(rgba(0,0,0,.35), transparent 30%, transparent 70%, rgba(0,0,0,.45)),
+    repeating-linear-gradient(90deg, #6d0b15 0, #a5162a 14px, #c51f33 22px, #a5162a 30px, #6d0b15 44px);
+  border-bottom: 4px solid #d8a540; box-shadow: 0 2px 0 #6b4a12, 0 20px 40px rgba(0,0,0,.45); }
+.top.curtain::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px;
+  background: radial-gradient(circle at 22px -6px, #5a0812 0 24px, transparent 25px) 0 0 / 44px 22px repeat-x; }
+.curtain .brand { flex-direction: column; gap: 6px; }
+.curtain .logo { width: 78px; height: 78px; border-radius: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+.curtain h1 { font-family: Limelight, Georgia, serif; font-weight: 400; font-size: clamp(1.9rem, 5.5vw, 3rem); color: var(--cream); letter-spacing: .02em;
+  text-shadow: 0 3px 0 #5a0812, 0 0 24px rgba(255, 201, 74, .35); }
+.curtain .tag { color: #ffe2c4; font-size: 15px; }
+.curtain .mystats { position: absolute; right: 16px; top: 30px; background: rgba(20, 6, 9, .55); border-color: rgba(255, 201, 74, .5); color: var(--cream); }
+
+/* tabs sit on a strip of popcorn-bucket stripes */
+.tabs { justify-content: center; gap: 8px; padding-top: 16px; padding-bottom: 12px; background: linear-gradient(var(--bg) 75%, transparent); }
+.tabs button { background: var(--card); border: 1px solid var(--line); border-radius: 8px; text-transform: uppercase; letter-spacing: .07em; font-weight: 500; padding: 8px 18px; }
+.tabs button[aria-selected="true"] { color: #fff; border-color: var(--red);
+  background: repeating-linear-gradient(90deg, var(--red) 0 12px, #ef4a50 12px 14px, var(--red) 14px 26px); box-shadow: 0 4px 14px rgba(225, 38, 45, .35); }
+
+.primary { background: var(--red); color: #fff; border-radius: 8px; }
+.primary.big { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.mystats { color: var(--ink); }
+.block { background: rgba(35, 20, 26, .82); }
+
+/* cards: poster on top, cream ADMIT ONE stub below */
+.card { border: 0; background: transparent; border-radius: 8px; }
+.card:hover { transform: translateY(-3px); }
+.card .poster { border-radius: 8px 8px 0 0; }
+.card .body { background: var(--cream); color: var(--ticket-ink); border-radius: 0 0 8px 8px; position: relative; padding-top: 14px;
+  background-image: linear-gradient(90deg, #c9a98a 50%, transparent 0); background-size: 8px 2px; background-repeat: repeat-x;
+  -webkit-mask: radial-gradient(circle 7px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 7px at 0 0, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat; }
+.card .body::before { content: "ADMIT ONE"; position: absolute; top: 5px; right: 10px; font: 600 9px/1 Oswald, sans-serif; letter-spacing: .2em; color: var(--red); }
+.card .ct { font-family: Oswald, sans-serif; font-weight: 600; letter-spacing: .01em; }
+.card .cy { color: #7a5a55; }
+.card .why { color: #a3162a; }
+.card .pred b { color: var(--red); }
+.stars button { color: #5c3b44; }
+.card .stars button { color: #dcc7a4; }
+.card .stars button.on { color: var(--red); }
+.poster .pt { font-family: Oswald, sans-serif; font-weight: 600; text-transform: uppercase; font-size: 16px; letter-spacing: .02em; }
+.poster .badge { background: var(--red); color: #fff; }
+.strip .card .body::before { display: none; }
+
+.steps li.on { border-color: var(--red); }
+.steps li.done { border-color: var(--accent); }
+.bar i { background: linear-gradient(90deg, var(--red), var(--accent)); }
+.bopt.picked { border-color: var(--red); }
+.bopt.picked .rank { background: var(--red); color: #fff; }
+.person.sel { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+.tabs button:not([aria-selected="true"]):hover, .ghost:hover { border-color: var(--red); }
+
+.winner { border: 3px solid #d8a540; background: radial-gradient(500px 220px at 20% 0%, rgba(225, 38, 45, .35), transparent), var(--card); }
+.winner .wl { color: var(--accent); letter-spacing: .25em; }
+.winner h2 { font-family: Limelight, Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.9rem; }
+
+.foot { border-top: 0; position: relative; padding-top: 22px; }
+.foot::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 6px; border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 14px, var(--cream) 14px 28px); }
+.loading .spinner { border-top-color: var(--red); }
+dialog { background: var(--bg2); }
+
+@media (max-width: 520px) {
+  .top.curtain { padding: 26px 12px 18px; }
+  .curtain .brand { gap: 2px; }
+  .curtain .logo { width: 48px; height: 48px; }
+  .curtain h1 { font-size: 1.75rem; }
+  .curtain .tag { font-size: 13px; }
+  .curtain .mystats { position: static; margin-top: 4px; font-size: 12px; padding: 3px 12px; }
+  .tabs { justify-content: flex-start; gap: 6px; }
+  .tabs button { padding: 7px 12px; font-size: 13px; letter-spacing: .04em; }
+  .poster .pt { font-size: 14px; }
+  .winner h2 { font-size: 1.45rem; }
+}

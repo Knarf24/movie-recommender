@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Movie Recommender</title>
   <meta name="description" content="Rate a few movies and get picks you'll actually like, with the reason for each. Then run a movie night: everyone adds favourites, the app builds a shortlist that suits the whole group, and a ranked vote picks the winner. Python running in your browser, using 100,836 real MovieLens ratings.">
-  <meta name="theme-color" content="#0d0b1a">
+  <meta name="theme-color" content="#120a0c">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="fonts/oswald-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cinema.css">
 </head>
 <body>
-  <header class="top">
+  <header class="top curtain">
     <div class="brand">
-      <img src="icon.svg" alt="" class="logo" width="44" height="44">
+      <img src="icon.svg" alt="" class="logo" width="78" height="78">
       <div>
         <h1>Movie Recommender</h1>
         <p class="tag">Find your next movie, then let the group vote on movie night.</p>
       </div>
     </div>
-    <div class="mystats" id="mystats" title="Movies you have rated">⭐ <b id="ratedCount">0</b> rated</div>
+    <div class="mystats" id="mystats" title="Movies you have rated">🎟️ <b id="ratedCount">0</b> rated</div>
   </header>
 
   <div id="loading" class="loading slim" role="status">
