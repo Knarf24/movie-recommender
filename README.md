@@ -50,6 +50,17 @@ Built by combining three GeeksforGeeks Python projects:
 | [Voting System](https://www.geeksforgeeks.org/python/voting-system-project-using-django-framework/) | Secret ranked ballots counted by instant runoff or Borda count |
 | [Comments System](https://www.geeksforgeeks.org/python/django-project-to-create-a-comments-system/) | Comment threads on each movie, with likes and spoiler hiding |
 
+## How it fits together
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/architecture-dark.svg">
+  <img src="docs/architecture/architecture-light.svg" alt="Movie Recommender architecture: build_model.py reads the MovieLens CSV files once and writes the similarity model, model.json, which GitHub Pages publishes with the site. On the visitor's device the web page calls the recommender (recommender.py in Pyodide) for picks, group shortlists, votes and comment checks, saves ratings, movie nights and comments in localStorage, and registers an on-device cache." width="640">
+</picture>
+
+The similarity model is built once from MovieLens. After that everything runs on the visitor's device, with no server and no account.
+Every box is linked to the code it describes in the [interactive version](https://frank-ncube-portfolio.vercel.app/architecture/movie-recommender.html).
+The diagram was made with [Archify](https://github.com/tt-a1i/archify) from `docs/architecture/architecture.archify.json`, checked against commit `83ad33c`.
+
 ## Files
 
 | File | What it is |

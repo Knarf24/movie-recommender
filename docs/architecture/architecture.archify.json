@@ -1,0 +1,45 @@
+{
+  "schema_version": 1, "diagram_type": "architecture",
+  "meta": { "title": "Movie Recommender: how it works", "output": "movie-recommender.html", "quality_profile": "showcase", "locale": "en", "feedback_links": false,
+    "repository": { "url": "https://github.com/knarf24/movie-recommender", "provider": "github", "link_mode": "web", "revision": "83ad33c95dfe4218f3133dd18905e93bee378651" } },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "user", "type": "external", "label": "Movie fans", "sublabel": "one phone, or a group" },
+    { "id": "page", "type": "frontend", "label": "Web page", "sublabel": "index.html + main.js",
+      "explanation": "Draws the cinema look, handles taps and saves everything to the device. Every decision (search, picks, group shortlist, vote count, comment check) is a call() into Python.",
+      "sources": [ { "path": "web/main.js", "line": 24, "end_line": 59 } ] },
+    { "id": "engine", "type": "backend", "label": "Recommender", "sublabel": "recommender.py in Pyodide",
+      "explanation": "Standard-library Python: forgiving title search, item-based collaborative filtering with reasons, group shortlists (fair, highest average, no one suffers), instant-runoff and Borda vote counting, and spoiler checks for comments.",
+      "sources": [ { "path": "recommender.py", "line": 1, "end_line": 14 }, { "path": "recommender.py", "line": 238, "end_line": 240, "label": "recommend" }, { "path": "recommender.py", "line": 278, "end_line": 279, "label": "group shortlist" } ] },
+    { "id": "local", "type": "database", "label": "This device only", "sublabel": "ratings, nights, comments",
+      "explanation": "Ratings, movie nights and comments are stored in localStorage. Nothing leaves the device; there is no server or account.",
+      "sources": [ { "path": "web/main.js", "line": 10, "end_line": 15 } ] },
+    { "id": "cache", "type": "database", "label": "On-device cache", "sublabel": "sw.js + pyfast.js",
+      "sources": [ { "path": "web/sw.js", "line": 1, "end_line": 10 }, { "path": "web/pyfast.js", "line": 1, "end_line": 6 } ] },
+    { "id": "model", "type": "database", "label": "Similarity model", "sublabel": "web/data/model.json",
+      "explanation": "About 1.2 MB: 2,269 movies with fair (Bayesian) averages and each movie's 40 closest neighbours.",
+      "sources": [ { "path": "web/main.js", "line": 40, "end_line": 48, "label": "loaded at start" } ] },
+    { "id": "build", "type": "backend", "label": "Model builder", "sublabel": "build_model.py, run once",
+      "explanation": "Run by hand with numpy: centres each person's ratings, measures adjusted cosine similarity between movies, keeps 40 neighbours each and writes model.json.",
+      "sources": [ { "path": "build_model.py", "line": 61, "end_line": 70 }, { "path": "build_model.py", "line": 147, "end_line": 147 } ] },
+    { "id": "movielens", "type": "database", "label": "MovieLens data", "sublabel": "dataset/*.csv",
+      "sources": [ { "path": "build_model.py", "line": 30, "end_line": 34 }, { "path": "dataset/MOVIELENS-LICENSE-README.txt", "line": 1, "end_line": 5 } ] },
+    { "id": "site", "type": "cloud", "label": "GitHub Pages", "sublabel": "built by Actions",
+      "sources": [ { "path": "build_site.sh", "line": 1, "end_line": 12 }, { "path": ".github/workflows/pages.yml", "line": 20, "end_line": 25 } ] }
+  ],
+  "boundaries": [ { "kind": "region", "label": "Runs on the visitor's device", "wraps": ["page", "engine", "local", "cache"] } ],
+  "connections": [
+    { "id": "use", "from": "user", "to": "page", "label": "rate, vote", "variant": "emphasis" },
+    { "id": "serve", "from": "site", "to": "page", "label": "serves" },
+    { "id": "ask", "from": "page", "to": "engine", "label": "call()", "variant": "emphasis" },
+    { "id": "store", "from": "page", "to": "local", "label": "saves" },
+    { "id": "keep", "from": "page", "to": "cache", "label": "registers" },
+    { "id": "load", "from": "model", "to": "site", "label": "published with" },
+    { "id": "read", "from": "movielens", "to": "build", "label": "ratings" },
+    { "id": "write", "from": "build", "to": "model", "label": "writes" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Private by design", "items": ["No server, no account, no API keys", "Works offline after the first visit"] },
+    { "dot": "violet", "title": "Data limits", "items": ["MovieLens ml-latest-small: 2,269 movies, data stops in 2018"] }
+  ]
+}
