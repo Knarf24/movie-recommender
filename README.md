@@ -42,13 +42,9 @@ It ranks by how strongly the evidence lifts a movie, how sure it is, and how wel
 highly, and it remembers which of your movies led to each pick so it can say why. With no ratings yet it shows
 crowd favourites.
 
-Built by combining three GeeksforGeeks Python projects:
+## Tools used
 
-| GeeksforGeeks project | What it does here |
-|---|---|
-| [Movie Recommendation System](https://www.geeksforgeeks.org/python/movie-recommendation-system-using-django/) | Personal picks, "more like this" and the group shortlist |
-| [Voting System](https://www.geeksforgeeks.org/python/voting-system-project-using-django-framework/) | Secret ranked ballots counted by instant runoff or Borda count |
-| [Comments System](https://www.geeksforgeeks.org/python/django-project-to-create-a-comments-system/) | Comment threads on each movie, with likes and spoiler hiding |
+Python (running in the browser with Pyodide), the MovieLens dataset, NumPy for building the model, and JavaScript.
 
 ## How it fits together
 

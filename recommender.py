@@ -3,7 +3,7 @@
 Runs in the browser with Pyodide (and in a terminal: `python recommender.py "Toy Story" "Alien"`).
 Standard library only. It loads web/data/model.json, made by build_model.py from MovieLens.
 
-Three parts, from three GeeksforGeeks projects:
+Three parts:
   1. Recommend: item-to-item collaborative filtering ("people who liked this also liked")
      with a per-movie baseline, so it can predict how many stars you'd give a movie.
   2. Vote: a group shortlist that suits everyone, then a ranked vote (instant runoff
